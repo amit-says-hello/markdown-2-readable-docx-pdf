@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://markdown-converter-agent.local/schemas/diagrams-manifest-schema.json",
+  "title": "DiagramsManifest",
+  "description": "Manifest written under Output/<run_id>/Assets/diagrams-manifest.json mapping each input .md file's Mermaid diagrams to its multi-tab .drawio file and exported per-tab PNG images.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "start_timestamp",
+    "end_timestamp",
+    "hitl_2_status",
+    "files"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "run_id": { "type": "string" },
+    "start_timestamp": { "type": "string", "format": "date-time" },
+    "end_timestamp": { "type": "string", "format": "date-time" },
+    "duration_seconds": { "type": "number", "minimum": 0 },
+    "png_export_start_timestamp": { "type": ["string", "null"], "format": "date-time" },
+    "png_export_end_timestamp": { "type": ["string", "null"], "format": "date-time" },
+    "png_export_duration_seconds": { "type": ["number", "null"], "minimum": 0 },
+    "drawio_cli": { "type": ["string", "null"] },
+    "hitl_2_status": {
+      "type": "string",
+      "enum": ["PENDING_MANUAL_REVIEW", "APPROVED", "SKIPPED_NO_DIAGRAMS", "CANCELLED"]
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["input_md_file", "stem", "mermaid_count", "drawio_file", "diagrams"],
+        "properties": {
+          "input_md_file": { "type": "string" },
+          "stem": { "type": "string" },
+          "mermaid_count": { "type": "integer", "minimum": 0 },
+          "drawio_file": { "type": ["string", "null"] },
+          "diagrams": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["diagram_index", "tab_name", "diagram_type", "png_file"],
+              "properties": {
+                "diagram_index": { "type": "integer", "minimum": 1 },
+                "tab_id": { "type": "string" },
+                "tab_name": { "type": "string" },
+                "diagram_type": { "type": "string" },
+                "heading_context": { "type": "string" },
+                "png_file": { "type": "string" },
+                "png_exported": { "type": "boolean" },
+                "png_size_bytes": { "type": "integer", "minimum": 0 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

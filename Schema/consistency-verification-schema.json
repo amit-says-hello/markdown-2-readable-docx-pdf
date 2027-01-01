@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://markdown-converter-agent.local/schemas/consistency-verification-schema.json",
+  "title": "ConsistencyVerificationReport",
+  "description": "Schema for Output/<run_id>/consistency-verification.json produced by the Consistency Verifier Sub-Agent.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "start_timestamp",
+    "end_timestamp",
+    "selected_formats",
+    "overall_status",
+    "overall_consistency_score_pct",
+    "file_reports"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "run_id": { "type": "string" },
+    "start_timestamp": { "type": "string", "format": "date-time" },
+    "end_timestamp": { "type": "string", "format": "date-time" },
+    "duration_seconds": { "type": "number", "minimum": 0 },
+    "selected_formats": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["docx", "pdf", "htm"] }
+    },
+    "overall_status": { "type": "string", "enum": ["PASSED", "WARN", "FAILED"] },
+    "overall_consistency_score_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+    "file_reports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "input_md_file",
+          "source_stats",
+          "format_checks",
+          "cross_format_consistency_pct",
+          "overall_score_pct",
+          "status"
+        ],
+        "properties": {
+          "input_md_file": { "type": "string" },
+          "source_stats": {
+            "type": "object",
+            "properties": {
+              "heading_count": { "type": "integer", "minimum": 0 },
+              "table_count": { "type": "integer", "minimum": 0 },
+              "code_block_count": { "type": "integer", "minimum": 0 },
+              "mermaid_diagram_count": { "type": "integer", "minimum": 0 },
+              "word_count": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "format_checks": { "type": "object" },
+          "cross_format_consistency_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+          "overall_score_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+          "status": { "type": "string", "enum": ["PASSED", "WARN", "FAILED"] },
+          "discrepancies": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

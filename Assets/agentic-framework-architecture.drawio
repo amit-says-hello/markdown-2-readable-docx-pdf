@@ -1,0 +1,370 @@
+<mxfile host="Electron" agent="Tools/generate_drawio_from_md.py" pages="2">
+  <diagram id="tab_Architecture_01" name="01_2. End-to-End Orchestration Workflow">
+    <mxGraphModel dx="1785" dy="1018" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1465" pageHeight="1811" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_banner" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B365D;strokeColor=#1B365D;fontColor=#FFFFFF;fontStyle=1;fontFamily=Helvetica;fontSize=20;arcSize=12;" value="01_2. End-to-End Orchestration Workflow" vertex="1">
+          <mxGeometry height="50" width="960" x="252" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="n_USER" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1B365D;fontColor=#111827;fontStyle=1;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="Human User" vertex="1">
+          <mxGeometry height="62" width="200" x="102" y="113" as="geometry" />
+        </mxCell>
+        <mxCell id="n_CFG" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1B365D;fontColor=#111827;fontStyle=1;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="Config/converter-config.json" vertex="1">
+          <mxGeometry height="62" width="200" x="350" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="fKUUu28dZrSQZwbUgAjF-2" edge="1" parent="1" source="n_MAN" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="n_ORCH" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n_MAN" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1B365D;fontColor=#111827;fontStyle=1;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="Tools/tools-manifest.json" vertex="1">
+          <mxGeometry height="62" width="200" x="631" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="n_INP" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1B365D;fontColor=#111827;fontStyle=1;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="Input/*.md (Read-Only)" vertex="1">
+          <mxGeometry height="62" width="200" x="912" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="n_SCH" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1B365D;fontColor=#111827;fontStyle=1;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="Schema/converter-agent-evals-metrics.schema.json" vertex="1">
+          <mxGeometry height="62" width="200" x="1188" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="n_ORCH" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1B365D;fontColor=#111827;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="Master Agent Orchestrator (Agent.md)" vertex="1">
+          <mxGeometry height="62" width="200" x="632" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="n_HITL1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontColor=#78350F;fontStyle=1;fontFamily=Helvetica;fontSize=11;" value="HITL Gate #1: Select Target Formats (docx / pdf / htm / ALL [Default])" vertex="1">
+          <mxGeometry height="109" width="200" x="632" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="n_STOP1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF3333;strokeColor=#1B365D;fontColor=#111827;fontFamily=Helvetica;fontSize=11;arcSize=12;opacity=50;" value="Halt (ABORTED_AT_HITL_1)" vertex="1">
+          <mxGeometry height="62" width="200" x="348" y="334" as="geometry" />
+        </mxCell>
+        <mxCell id="n_SA1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1B365D;fontColor=#111827;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="Phase 1: Draw.io Sub-Agent (drawio_agent)" vertex="1">
+          <mxGeometry height="62" width="200" x="631" y="466" as="geometry" />
+        </mxCell>
+        <mxCell id="n_DRAWIO" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1B365D;fontColor=#111827;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="Output/&lt;run_id&gt;/Assets/*.drawio + diagrams-manifest.json" vertex="1">
+          <mxGeometry height="62" width="200" x="632" y="593" as="geometry" />
+        </mxCell>
+        <mxCell id="n_HITL2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontColor=#78350F;fontStyle=1;fontFamily=Helvetica;fontSize=11;" value="HITL Gate #2: Inspect &amp;amp; Manually Adjust .drawio File(s)" vertex="1">
+          <mxGeometry height="109" width="200" x="632" y="697" as="geometry" />
+        </mxCell>
+        <mxCell id="n_STOP2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF3333;strokeColor=#1B365D;fontColor=#111827;fontFamily=Helvetica;fontSize=11;arcSize=12;opacity=50;" value="Halt (ABORTED_AT_HITL_2)" vertex="1">
+          <mxGeometry height="62" width="200" x="348" y="720.5" as="geometry" />
+        </mxCell>
+        <mxCell id="n_SA2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1B365D;fontColor=#111827;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="Phase 2: PNG Export Sub-Agent (png_export_agent)" vertex="1">
+          <mxGeometry height="62" width="200" x="632" y="861" as="geometry" />
+        </mxCell>
+        <mxCell id="n_PNGS" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1B365D;fontColor=#111827;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="Output/&lt;run_id&gt;/Assets/*.png" vertex="1">
+          <mxGeometry height="62" width="200" x="632" y="982" as="geometry" />
+        </mxCell>
+        <mxCell id="n_FANOUT" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1B365D;fontColor=#111827;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="Phase 3: Parallel Format Conversion Fan-Out (Based on HITL #1 Choice)" vertex="1">
+          <mxGeometry height="62" width="200" x="632" y="1101" as="geometry" />
+        </mxCell>
+        <mxCell id="n_SA3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1B365D;fontColor=#111827;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="DOCX Converter Sub-Agent (docx_converter_agent)" vertex="1">
+          <mxGeometry height="62" width="200" x="367" y="1228" as="geometry" />
+        </mxCell>
+        <mxCell id="n_SA4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1B365D;fontColor=#111827;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="PDF Converter Sub-Agent (pdf_converter_agent)" vertex="1">
+          <mxGeometry height="62" width="200" x="632" y="1228" as="geometry" />
+        </mxCell>
+        <mxCell id="n_SA5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1B365D;fontColor=#111827;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="Self-Contained HTM Sub-Agent (htm_converter_agent)" vertex="1">
+          <mxGeometry height="62" width="200" x="897" y="1228" as="geometry" />
+        </mxCell>
+        <mxCell id="n_OUT_DOCX" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1B365D;fontColor=#111827;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="Output/&lt;run_id&gt;/&lt;stem&gt;.docx" vertex="1">
+          <mxGeometry height="62" width="200" x="367" y="1344" as="geometry" />
+        </mxCell>
+        <mxCell id="n_OUT_PDF" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1B365D;fontColor=#111827;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="Output/&lt;run_id&gt;/&lt;stem&gt;.pdf" vertex="1">
+          <mxGeometry height="62" width="200" x="632" y="1344" as="geometry" />
+        </mxCell>
+        <mxCell id="n_OUT_HTM" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1B365D;fontColor=#111827;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="Output/&lt;run_id&gt;/&lt;stem&gt;.htm" vertex="1">
+          <mxGeometry height="62" width="200" x="897" y="1344" as="geometry" />
+        </mxCell>
+        <mxCell id="n_SA6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1B365D;fontColor=#111827;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="Phase 4: Consistency Verifier &amp; Eval Sub-Agent (consistency_verifier_agent)" vertex="1">
+          <mxGeometry height="62" width="200" x="632" y="1482" as="geometry" />
+        </mxCell>
+        <mxCell id="n_VER" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1B365D;fontColor=#111827;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="Output/&lt;run_id&gt;/consistency-verification.{json,md}" vertex="1">
+          <mxGeometry height="62" width="290" x="410" y="1609" as="geometry" />
+        </mxCell>
+        <mxCell id="n_EVAL" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1B365D;fontColor=#111827;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="Reports/&lt;run_id&gt;/MD_Converter_Agent_Evals_Report.xlsx + agent-evals-metrics.json" vertex="1">
+          <mxGeometry height="62" width="290" x="770" y="1609" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1" edge="1" parent="1" source="n_USER" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="n_ORCH" value="Trigger-Prompt.md">
+          <mxGeometry relative="1" x="-0.8649" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_2" edge="1" parent="1" source="n_CFG" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="n_ORCH" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="243" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_4" edge="1" parent="1" source="n_INP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="n_ORCH" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1009" y="243" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_5" edge="1" parent="1" source="n_ORCH" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="n_HITL1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_6" edge="1" parent="1" source="n_HITL1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="n_STOP1" value="Cancelled">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_7" edge="1" parent="1" source="n_HITL1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="n_SA1" value="Formats Selected">
+          <mxGeometry relative="1" x="-0.125" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_8" edge="1" parent="1" source="n_SA1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="n_DRAWIO" value="1 .drawio per .md (1 tab per Mermaid)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_9" edge="1" parent="1" source="n_DRAWIO" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="n_HITL2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_10" edge="1" parent="1" source="n_HITL2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="n_STOP2" value="Cancelled">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_11" edge="1" parent="1" source="n_HITL2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="n_SA2" value="Proceed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_12" edge="1" parent="1" source="n_SA2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="n_PNGS" value="draw.io CLI per-tab export">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_13" edge="1" parent="1" source="n_PNGS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="n_FANOUT" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_14" edge="1" parent="1" source="n_FANOUT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="n_SA3" value="If docx selected">
+          <mxGeometry relative="1" x="-0.295" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_15" edge="1" parent="1" source="n_FANOUT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="n_SA4" value="If pdf selected">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_16" edge="1" parent="1" source="n_FANOUT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="n_SA5" value="If htm selected">
+          <mxGeometry relative="1" x="-0.3257" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_17" edge="1" parent="1" source="n_SA3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="n_OUT_DOCX" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_18" edge="1" parent="1" source="n_SA4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="n_OUT_PDF" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_19" edge="1" parent="1" source="n_SA5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="n_OUT_HTM" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_20" edge="1" parent="1" source="n_OUT_DOCX" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="n_SA6" value="">
+          <mxGeometry relative="1" x="-0.3316" as="geometry">
+            <Array as="points">
+              <mxPoint x="467" y="1440" />
+              <mxPoint x="732" y="1440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_21" edge="1" parent="1" source="n_OUT_PDF" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="n_SA6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_22" edge="1" parent="1" source="n_OUT_HTM" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="n_SA6" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="997" y="1440" />
+              <mxPoint x="732" y="1440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_23" edge="1" parent="1" source="n_INP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;entryX=1;entryY=0.25;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="n_SA6" value="Source Baseline">
+          <mxGeometry relative="1" x="-0.7714" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1162" y="145" />
+              <mxPoint x="1162" y="1497.5" />
+            </Array>
+            <mxPoint x="1114" y="113" as="sourcePoint" />
+            <mxPoint x="834" y="1510" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_24" edge="1" parent="1" source="n_SCH" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" target="n_SA6" value="Strict Eval Contract">
+          <mxGeometry relative="1" x="-0.8739" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_25" edge="1" parent="1" source="n_SA6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="n_VER" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_26" edge="1" parent="1" source="n_SA6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=1.5;fontFamily=Helvetica;fontSize=10;fontColor=#334E68;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="n_EVAL" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="tab_Architecture_02" name="02_3. Sequence Diagram (HITL Gates, Parallel Conversion &amp; Agent Evals)">
+    <mxGraphModel dx="1754" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1260" pageHeight="1040" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="s_title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B365D;strokeColor=#1B365D;fontColor=#FFFFFF;fontStyle=1;fontFamily=Helvetica;fontSize=20;arcSize=12;" value="02_3. Sequence Diagram (HITL Gates, Parallel Conversion &amp;amp; Agent Evals)" vertex="1">
+          <mxGeometry height="42" width="1140" x="60" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p_H" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;fontColor=#111827;fontStyle=1;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="Human User" vertex="1">
+          <mxGeometry height="48" width="160" x="50" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_H" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#94A3B8;strokeWidth=1.5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="124" as="sourcePoint" />
+            <mxPoint x="130" y="980" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_O" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B365D;strokeColor=#0F172A;fontColor=#FFFFFF;fontStyle=1;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="Orchestrator (Agent.md)" vertex="1">
+          <mxGeometry height="48" width="165" x="245" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_O" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#94A3B8;strokeWidth=1.5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="327" y="124" as="sourcePoint" />
+            <mxPoint x="327" y="980" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_D" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;fontColor=#111827;fontStyle=1;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="Draw.io Sub-Agent&#xa;(drawio_agent)" vertex="1">
+          <mxGeometry height="48" width="165" x="445" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_D" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#94A3B8;strokeWidth=1.5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="527" y="124" as="sourcePoint" />
+            <mxPoint x="527" y="980" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_E" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0369A1;fontColor=#111827;fontStyle=1;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="PNG Export Sub-Agent&#xa;(png_export_agent)" vertex="1">
+          <mxGeometry height="48" width="165" x="645" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_E" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#94A3B8;strokeWidth=1.5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="727" y="124" as="sourcePoint" />
+            <mxPoint x="727" y="980" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_C" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontColor=#111827;fontStyle=1;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="Phase 3 Converters&#xa;(DOCX / PDF / HTM)" vertex="1">
+          <mxGeometry height="48" width="165" x="845" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_C" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#94A3B8;strokeWidth=1.5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="927" y="124" as="sourcePoint" />
+            <mxPoint x="927" y="980" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_V" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#15803D;fontColor=#111827;fontStyle=1;fontFamily=Helvetica;fontSize=11;arcSize=12;" value="Consistency Verifier&#xa;(consistency_verifier_agent)" vertex="1">
+          <mxGeometry height="48" width="175" x="1045" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="lf_V" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#94A3B8;strokeWidth=1.5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1132" y="124" as="sourcePoint" />
+            <mxPoint x="1132" y="980" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_1" edge="1" parent="1" style="html=1;strokeColor=#1B365D;strokeWidth=1.6;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#1B365D;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="1. Trigger run via Trigger-Prompt.md">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="156" as="sourcePoint" />
+            <mxPoint x="327" y="156" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_2" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1B365D;strokeWidth=1.6;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#1B365D;endArrow=block;endFill=1;align=left;labelBackgroundColor=#FFFFFF;" value="  2. Load Config/converter-config.json &amp; assign run_id">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="387" y="190" />
+              <mxPoint x="387" y="218" />
+            </Array>
+            <mxPoint x="327" y="190" as="sourcePoint" />
+            <mxPoint x="327" y="218" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_3" edge="1" parent="1" style="html=1;strokeColor=#B45309;strokeWidth=1.6;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#B45309;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="3. HITL Gate #1: Choose format(s) [Default: docx, pdf, htm]">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="327" y="260" as="sourcePoint" />
+            <mxPoint x="130" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_4" edge="1" parent="1" style="html=1;strokeColor=#15803D;strokeWidth=1.6;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#15803D;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="4. Confirm target format(s)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="306" as="sourcePoint" />
+            <mxPoint x="327" y="306" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_5" edge="1" parent="1" style="html=1;strokeColor=#6D28D9;strokeWidth=1.6;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#6D28D9;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="5. Phase 1: generate_drawio_from_md.py (Input/*.md)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="327" y="352" as="sourcePoint" />
+            <mxPoint x="527" y="352" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_6" edge="1" parent="1" style="html=1;dashed=1;strokeColor=#6D28D9;strokeWidth=1.6;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#6D28D9;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="6. Output/&lt;run_id&gt;/Assets/&lt;stem&gt;.drawio (multi-tab) + diagrams-manifest.json">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="527" y="398" as="sourcePoint" />
+            <mxPoint x="327" y="398" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_7" edge="1" parent="1" style="html=1;strokeColor=#B45309;strokeWidth=1.6;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#B45309;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="7. HITL Gate #2: Review &amp; manually adjust .drawio file(s)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="327" y="444" as="sourcePoint" />
+            <mxPoint x="130" y="444" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_8" edge="1" parent="1" style="html=1;strokeColor=#15803D;strokeWidth=1.6;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#15803D;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="8. Manual adjustments complete -&gt; Proceed">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="490" as="sourcePoint" />
+            <mxPoint x="327" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_9" edge="1" parent="1" style="html=1;strokeColor=#0369A1;strokeWidth=1.6;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#0369A1;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="9. Phase 2: export_drawio_to_png.py (per-tab PNG export)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="327" y="536" as="sourcePoint" />
+            <mxPoint x="727" y="536" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_10" edge="1" parent="1" style="html=1;dashed=1;strokeColor=#0369A1;strokeWidth=1.6;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#0369A1;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="10. Output/&lt;run_id&gt;/Assets/*.png + updated diagrams-manifest.json">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="727" y="582" as="sourcePoint" />
+            <mxPoint x="327" y="582" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_11" edge="1" parent="1" style="html=1;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#2563EB;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="11. [Parallel] docx_converter_agent (convert_to_docx.py)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="327" y="632" as="sourcePoint" />
+            <mxPoint x="927" y="632" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_12" edge="1" parent="1" style="html=1;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#2563EB;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="12. [Parallel] pdf_converter_agent (convert_to_pdf.py)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="327" y="678" as="sourcePoint" />
+            <mxPoint x="927" y="678" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_13" edge="1" parent="1" style="html=1;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#2563EB;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="13. [Parallel] htm_converter_agent (convert_to_htm.py)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="327" y="724" as="sourcePoint" />
+            <mxPoint x="927" y="724" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_14" edge="1" parent="1" style="html=1;dashed=1;strokeColor=#2563EB;strokeWidth=1.6;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#2563EB;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="14. Output/&lt;run_id&gt;/&lt;stem&gt;.{docx,pdf,htm} + conversion-*.json">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="927" y="770" as="sourcePoint" />
+            <mxPoint x="327" y="770" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_15" edge="1" parent="1" style="html=1;strokeColor=#15803D;strokeWidth=1.6;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#15803D;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="15. Phase 4: verify_consistency.py + generate_eval_report.py">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="327" y="820" as="sourcePoint" />
+            <mxPoint x="1132" y="820" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_16" edge="1" parent="1" style="html=1;dashed=1;strokeColor=#15803D;strokeWidth=1.6;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#15803D;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="16. consistency-verification.{json,md} + Reports/&lt;run_id&gt;/MD_Converter_Agent_Evals_Report.xlsx">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1132" y="866" as="sourcePoint" />
+            <mxPoint x="327" y="866" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_17" edge="1" parent="1" style="html=1;dashed=1;strokeColor=#1B365D;strokeWidth=1.6;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#1B365D;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" value="17. Deliver output artifacts, consistency summary &amp; .xlsx eval report">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="327" y="918" as="sourcePoint" />
+            <mxPoint x="130" y="918" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

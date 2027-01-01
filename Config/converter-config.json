@@ -1,0 +1,83 @@
+{
+  "framework": {
+    "name": "Markdown-to-Readable-DOCX-PDF-HTM Agentic Converter Framework",
+    "version": "1.0.0",
+    "base_dir": "c:/Users/amits/Workspace/BeautifyMarkdownFile/markdown-2-readable-docx-pdf"
+  },
+  "paths": {
+    "input_dir": "Input",
+    "output_dir": "Output",
+    "reports_dir": "Reports",
+    "assets_subdir": "Assets",
+    "schema_dir": "Schema",
+    "tools_manifest": "Tools/tools-manifest.json"
+  },
+  "execution": {
+    "run_id": "auto",
+    "timezone": "Asia/Kolkata",
+    "input_file_glob": "*.md",
+    "recursive_input_scan": false,
+    "default_target_formats": ["docx", "pdf", "htm"],
+    "supported_formats": ["docx", "pdf", "htm"],
+    "hitl_1_format_selection_required": true,
+    "hitl_2_drawio_review_required": true,
+    "parallel_format_converters": true,
+    "enforce_baselined_tools_only": true,
+    "include_timestamps_in_all_artifacts": true
+  },
+  "enabled_sub_agents": {
+    "drawio_agent": true,
+    "png_export_agent": true,
+    "docx_converter_agent": true,
+    "pdf_converter_agent": true,
+    "htm_converter_agent": true,
+    "consistency_verifier_agent": true
+  },
+  "diagrams": {
+    "drawio_cli_path": "C:/Users/amits/AppData/Local/Programs/draw.io/draw.io.exe",
+    "png_scale": 2,
+    "png_border": 20,
+    "replace_mermaid_with_png": true,
+    "skip_drawio_when_no_mermaid": true,
+    "fallback_diagram_width_inches": 6.2
+  },
+  "conversion": {
+    "organization_name": "Markdown Document Converter Framework",
+    "confidentiality_label": "Internal",
+    "docx": {
+      "font_family": "Calibri",
+      "code_font_family": "Consolas",
+      "page_margin_inches": 0.85,
+      "primary_color_hex": "1B365D",
+      "accent_color_hex": "334E68",
+      "max_image_width_inches": 6.2
+    },
+    "pdf": {
+      "engine": "auto",
+      "chrome_or_edge_cli_path": "",
+      "page_size": "A4",
+      "margin_mm": 16,
+      "print_background": true
+    },
+    "htm": {
+      "self_contained": true,
+      "embed_images_base64": true,
+      "embed_css_inline": true,
+      "max_content_width_px": 960,
+      "theme": "corporate-light"
+    }
+  },
+  "verification": {
+    "min_text_overlap_pct": 85.0,
+    "min_heading_match_pct": 95.0,
+    "require_zero_raw_mermaid_leaks": true,
+    "require_exact_diagram_image_count": true
+  },
+  "evaluation": {
+    "eval_schema_file": "Schema/converter-agent-evals-metrics.schema.json",
+    "eval_json_filename": "agent-evals-metrics.json",
+    "eval_excel_filename": "MD_Converter_Agent_Evals_Report.xlsx",
+    "llm_model": "auto",
+    "llm_model_version": "auto"
+  }
+}

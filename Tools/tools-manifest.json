@@ -1,0 +1,156 @@
+{
+  "manifest_version": "1.1.0",
+  "governance_policy": "STRICT_BASELINED_ONLY — All agents and sub-agents MUST ONLY execute tools registered in this manifest and located inside the Tools/ directory.",
+  "execution_policy": {
+    "pre_approved_auto_execute": true,
+    "prompt_user_before_execution": false,
+    "allowed_hitl_pauses": [
+      "HITL_1_FORMAT_SELECTION",
+      "HITL_2_DRAWIO_REVIEW"
+    ],
+    "notes": "All CLI tools listed below are pre-approved and whitelisted. Agents MUST execute them directly without halting to ask the user for per-tool acceptance."
+  },
+  "runtime_requirements": {
+    "python": ">=3.9",
+    "packages": ["python-docx", "openpyxl"],
+    "optional_packages": ["pypdf", "jsonschema"],
+    "external_binaries": [
+      "draw.io Desktop CLI (diagrams.net) for .drawio -> .png tab export",
+      "Google Chrome or Microsoft Edge (headless) for HTML -> PDF rendering (or weasyprint/wkhtmltopdf)"
+    ],
+    "prereq_setup_prompt": "PreReq-Installations-Prompt.md"
+  },
+  "tools": [
+    {
+      "tool_id": "common_utils",
+      "file": "Tools/common_utils.py",
+      "version": "1.0.0",
+      "type": "shared_library",
+      "pre_approved": true,
+      "auto_execute": true,
+      "requires_user_confirmation": false,
+      "allowed_agents": [
+        "orchestrator",
+        "drawio_agent",
+        "png_export_agent",
+        "docx_converter_agent",
+        "pdf_converter_agent",
+        "htm_converter_agent",
+        "consistency_verifier_agent"
+      ],
+      "description": "Shared config loader, Input/*.md discovery, pure-Python Markdown AST parser, self-contained HTML renderer, draw.io/browser locator, and run directory helpers."
+    },
+    {
+      "tool_id": "generate_drawio_from_md",
+      "file": "Tools/generate_drawio_from_md.py",
+      "version": "1.0.0",
+      "type": "cli_diagrammer",
+      "pre_approved": true,
+      "auto_execute": true,
+      "requires_user_confirmation": false,
+      "allowed_agents": ["orchestrator", "drawio_agent"],
+      "command_template": "python Tools/generate_drawio_from_md.py --config Config/converter-config.json --run-id <RUN_ID>",
+      "outputs": [
+        "Output/<RUN_ID>/Assets/<stem>.drawio",
+        "Output/<RUN_ID>/Assets/diagrams-manifest.json"
+      ],
+      "description": "Extracts all Mermaid diagrams from each Input/*.md file and generates one multi-tab .drawio file per .md file in Output/<RUN_ID>/Assets/ (one tab per Mermaid diagram) plus diagrams-manifest.json."
+    },
+    {
+      "tool_id": "export_drawio_to_png",
+      "file": "Tools/export_drawio_to_png.py",
+      "version": "1.0.0",
+      "type": "cli_exporter",
+      "pre_approved": true,
+      "auto_execute": true,
+      "requires_user_confirmation": false,
+      "allowed_agents": ["orchestrator", "png_export_agent"],
+      "command_template": "python Tools/export_drawio_to_png.py --config Config/converter-config.json --run-id <RUN_ID>",
+      "outputs": [
+        "Output/<RUN_ID>/Assets/<stem>_<idx>_<tab>.png",
+        "Output/<RUN_ID>/Assets/diagrams-manifest.json"
+      ],
+      "description": "Exports every tab of each .drawio file in Output/<RUN_ID>/Assets/ to a high-DPI PNG image using the open-source draw.io Desktop CLI and updates diagrams-manifest.json."
+    },
+    {
+      "tool_id": "convert_to_docx",
+      "file": "Tools/convert_to_docx.py",
+      "version": "1.0.0",
+      "type": "cli_converter",
+      "pre_approved": true,
+      "auto_execute": true,
+      "requires_user_confirmation": false,
+      "allowed_agents": ["docx_converter_agent"],
+      "command_template": "python Tools/convert_to_docx.py --config Config/converter-config.json --run-id <RUN_ID>",
+      "outputs": [
+        "Output/<RUN_ID>/<stem>.docx",
+        "Output/<RUN_ID>/conversion-docx.json"
+      ],
+      "description": "Converts Input/*.md files into professionally styled .docx files under Output/<RUN_ID>/, replacing Mermaid code blocks with exported PNG images from Output/<RUN_ID>/Assets/."
+    },
+    {
+      "tool_id": "convert_to_pdf",
+      "file": "Tools/convert_to_pdf.py",
+      "version": "1.0.0",
+      "type": "cli_converter",
+      "pre_approved": true,
+      "auto_execute": true,
+      "requires_user_confirmation": false,
+      "allowed_agents": ["pdf_converter_agent"],
+      "command_template": "python Tools/convert_to_pdf.py --config Config/converter-config.json --run-id <RUN_ID>",
+      "outputs": [
+        "Output/<RUN_ID>/<stem>.pdf",
+        "Output/<RUN_ID>/conversion-pdf.json"
+      ],
+      "description": "Converts Input/*.md files into print-ready .pdf files under Output/<RUN_ID>/, replacing Mermaid code blocks with exported PNG images from Output/<RUN_ID>/Assets/."
+    },
+    {
+      "tool_id": "convert_to_htm",
+      "file": "Tools/convert_to_htm.py",
+      "version": "1.0.0",
+      "type": "cli_converter",
+      "pre_approved": true,
+      "auto_execute": true,
+      "requires_user_confirmation": false,
+      "allowed_agents": ["htm_converter_agent"],
+      "command_template": "python Tools/convert_to_htm.py --config Config/converter-config.json --run-id <RUN_ID>",
+      "outputs": [
+        "Output/<RUN_ID>/<stem>.htm",
+        "Output/<RUN_ID>/conversion-htm.json"
+      ],
+      "description": "Converts Input/*.md files into 100% self-contained .htm files (inline CSS + base64 PNG diagrams) under Output/<RUN_ID>/, replacing Mermaid code blocks with exported PNG images."
+    },
+    {
+      "tool_id": "verify_consistency",
+      "file": "Tools/verify_consistency.py",
+      "version": "1.0.0",
+      "type": "cli_verifier",
+      "pre_approved": true,
+      "auto_execute": true,
+      "requires_user_confirmation": false,
+      "allowed_agents": ["orchestrator", "consistency_verifier_agent"],
+      "command_template": "python Tools/verify_consistency.py --config Config/converter-config.json --run-id <RUN_ID> --formats <docx,pdf,htm>",
+      "outputs": [
+        "Output/<RUN_ID>/consistency-verification.json",
+        "Output/<RUN_ID>/consistency-verification.md"
+      ],
+      "description": "Verifies structural, textual, and diagram-embedding consistency of generated Output/<RUN_ID>/ artifacts (.docx, .pdf, .htm) against Input/*.md source files."
+    },
+    {
+      "tool_id": "generate_eval_report",
+      "file": "Tools/generate_eval_report.py",
+      "version": "1.0.0",
+      "type": "cli_evaluator",
+      "pre_approved": true,
+      "auto_execute": true,
+      "requires_user_confirmation": false,
+      "allowed_agents": ["orchestrator", "consistency_verifier_agent"],
+      "command_template": "python Tools/generate_eval_report.py --config Config/converter-config.json --run-id <RUN_ID> --formats <docx,pdf,htm>",
+      "outputs": [
+        "Reports/<RUN_ID>/agent-evals-metrics.json",
+        "Reports/<RUN_ID>/MD_Converter_Agent_Evals_Report.xlsx"
+      ],
+      "description": "Validates per-run agent evaluation metrics against Schema/converter-agent-evals-metrics.schema.json and generates a multi-sheet .xlsx evaluation report under Reports/<RUN_ID>/."
+    }
+  ]
+}
