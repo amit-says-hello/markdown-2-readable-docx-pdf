@@ -2,7 +2,7 @@
   "framework": {
     "name": "Markdown-to-Readable-DOCX-PDF-HTM Agentic Converter Framework",
     "version": "1.0.0",
-    "base_dir": "c:/Users/amits/Workspace/BeautifyMarkdownFile/markdown-2-readable-docx-pdf"
+    "base_dir": "c:/Users/xyz/Workspace/markdown-2-readable-docx-pdf"
   },
   "paths": {
     "input_dir": "Input",
@@ -17,8 +17,16 @@
     "timezone": "Asia/Kolkata",
     "input_file_glob": "*.md",
     "recursive_input_scan": false,
-    "default_target_formats": ["docx", "pdf", "htm"],
-    "supported_formats": ["docx", "pdf", "htm"],
+    "default_target_formats": [
+      "docx",
+      "pdf",
+      "htm"
+    ],
+    "supported_formats": [
+      "docx",
+      "pdf",
+      "htm"
+    ],
     "hitl_1_format_selection_required": true,
     "hitl_2_drawio_review_required": true,
     "parallel_format_converters": true,
@@ -34,7 +42,7 @@
     "consistency_verifier_agent": true
   },
   "diagrams": {
-    "drawio_cli_path": "C:/Users/amits/AppData/Local/Programs/draw.io/draw.io.exe",
+    "drawio_cli_path": "C:/Users/xyz/AppData/Local/Programs/draw.io/draw.io.exe",
     "png_scale": 2,
     "png_border": 20,
     "replace_mermaid_with_png": true,

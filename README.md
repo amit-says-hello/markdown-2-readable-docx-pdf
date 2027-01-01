@@ -144,5 +144,6 @@ python Tools/generate_eval_report.py --config $CFG --run-id $RUN_ID --formats do
 
 1. Open the `markdown-2-readable-docx-pdf` folder as your workspace.
 2. Run **[PreReq-Installations-Prompt.md](PreReq-Installations-Prompt.md)** once to install `python-docx`, `openpyxl`, `draw.io` Desktop CLI, and sync `Config/converter-config.json`.
-3. Place your `.md` file(s) inside `Input/`.
-4. Paste the prompt from **[Trigger-Prompt.md](Trigger-Prompt.md)** into your chat session and follow only the two HITL prompts (Format Selection & Draw.io Review).
+3. Update `framework.base_dir` (your local workspace root path) and `diagrams.drawio_cli_path` (your local `draw.io` Desktop CLI executable path) appropriately in `Config/converter-config.json`.
+4. Place your `.md` file(s) inside `Input/`.
+5. Paste the prompt from **[Trigger-Prompt.md](Trigger-Prompt.md)** into your chat session and follow only the two HITL prompts (Format Selection & Draw.io Review).
